@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Alarma para Casa - Detección de Audio</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Librerías necesarias -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@0.5.4/dist/speech-commands.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 Sistema de Alarma para Casa</h1>
+            <p>Detección de audio en tiempo real con IA</p>
+        </header>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="personName">Nombre de la persona:</label>
+                <input type="text" id="personName" placeholder="Ingresa tu nombre" value="Usuario">
+            </div>
+            
+            <div class="status-display">
+                <div id="status" class="status-normal">Estado: Normal</div>
+                <div id="confidence" class="confidence">Confianza: 0%</div>
+            </div>
+            
+            <button id="startBtn" class="btn btn-primary">Iniciar Detección</button>
+            <button id="stopBtn" class="btn btn-secondary" disabled>Detener Detección</button>
+            <button id="testBtn" class="btn btn-warning">Probar Alarma</button>
+            <button id="altBtn" class="btn btn-info">Detección Alternativa</button>
+        </div>
+
+        <div class="canvas-container">
+            <div id="canvas"></div>
+        </div>
+
+        <div class="info">
+            <h3>Instrucciones:</h3>
+            <ul>
+                <li><strong>"Iniciar Detección"</strong> - Usa Teachable Machine (si está disponible)</li>
+                <li><strong>"Detección Alternativa"</strong> - Usa análisis de frecuencia (más confiable)</li>
+                <li><strong>"Probar Alarma"</strong> - Simula una detección sin micrófono</li>
+                <li>Permite el acceso al micrófono cuando se solicite</li>
+                <li><strong>IMPORTANTE:</strong> Solo los chasquidos/palmadas activan la alarma</li>
+                <li>El ruido ambiente normal NO activa la alarma</li>
+                <li>El sistema enviará un correo automáticamente cuando detecte chasquidos</li>
+            </ul>
+            
+            <h3>Controles de Teclado:</h3>
+            <ul>
+                <li><strong>T</strong> - Probar alarma (modo de prueba)</li>
+                <li><strong>R</strong> - Reiniciar detección</li>
+                <li><strong>Espacio</strong> - Alternar detección</li>
+            </ul>
+        </div>
+
+        <!-- Formulario FormSpree oculto -->
+        <form id="formspree-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" style="display: none;">
+            <input type="hidden" name="name" id="formName" value="">
+            <input type="hidden" name="message" id="formMessage" value="Señal detectada en la casa">
+            <input type="hidden" name="_subject" value="Alerta del Sistema de Alarma">
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
